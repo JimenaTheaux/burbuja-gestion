@@ -332,7 +332,8 @@ function pesos(n: number): string {
   return `$${n.toLocaleString('es-AR', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`
 }
 
-const CATEGORIAS_REINVERSION = ['todo_droga', 'mym_fragancia', 'envases']
+// Slugs de categorias_egreso que cuentan como reinversión (no cambian al renombrar la categoría).
+const CATEGORIAS_REINVERSION = ['todo_droga', 'mym_fragancia', 'envases', 'cloroacido', 'maraschi', 'espuma']
 
 // ─── GraficoLinea ─────────────────────────────────────────────────────────────
 
@@ -902,7 +903,7 @@ export default function DashboardPage() {
           ) : (
             <span style={{ ...valorSt, color: '#4A90C4' }}>{pesos(totalReinvertido)}</span>
           )}
-          <p style={subSt}>todo_droga · envases · fragancia</p>
+          <p style={subSt}>todo droga · envases · fragancia · cloro/ácido · maraschi · espuma</p>
         </div>
 
         {/* 6 — Ganancia neta */}
